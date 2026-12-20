@@ -1,0 +1,73 @@
+// Every tunable number lives here. Keep in sync with PROJECT_ARCHITECTURE.md §4, §6, §7.
+export const CONFIG = {
+  world: {
+    waterLevel: -1.5,
+    islandRadius: 240,
+    ceiling: 320,
+    boundaryRadius: 520,
+  },
+  flight: {
+    maxSpeed: 26,
+    boostSpeed: 72,
+    verticalSpeed: 16,
+    accelRate: 3.0,
+    decelRate: 1.8,
+    lookPitchInfluence: 0.6,
+    headingTurnRate: 7,
+    doubleTapMs: 280,
+    playerRadius: 1.2,
+    groundClearance: 1.1,
+    maxDt: 1 / 20,
+  },
+  autopilot: {
+    speed: 55,
+    minDuration: 2.5,
+    maxDuration: 7,
+    minArc: 30,
+  },
+  camera: {
+    fov: 60,
+    boostFov: 74,
+    distance: 8,
+    boostDistance: 10,
+    dragSensitivity: 0.0045,
+    defaultPitch: 0.18,
+    minPitch: -0.45,
+    maxPitch: 1.1,
+    followRate: 14,
+    minGroundClearance: 0.8,
+  },
+  render: {
+    maxPixelRatio: 1.75,
+    exposure: 0.9,
+    skyScale: 0.25,
+    fogColor: 0xc98d74,
+    fogDensity: 0.0018,
+    sunElevation: 5,
+    sunAzimuth: 60,
+    bloom: { strength: 0.4, radius: 0.4, threshold: 1.0 },
+    shadowMapSize: 2048,
+    shadowExtent: 90,
+  },
+  colors: {
+    cyan: 0x38e1ff,
+    amber: 0xffb347,
+    magenta: 0xff4fd8,
+    lime: 0x7dff9b,
+    gold: 0xffd166,
+    red: 0xa3121b,
+  },
+  fx: {
+    thrusterParticles: 1200,
+    motes: 500,
+    moteCube: 120,
+  },
+};
+
+export const SECTION_COLORS = {
+  about: '#ffd166',
+  experience: '#38e1ff',
+  skills: '#7dff9b',
+  projects: '#ff4fd8',
+  contact: '#ffb347',
+};

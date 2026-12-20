@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — Flight Mode</title>
+    <meta name="claude:search" content="An interactive 3D portfolio website where you fly a red-and-gold armored hero around a futuristic island at golden hour. Visitors steer with WASD and mouse drag, or use a warp menu to autopilot to landmarks for About, Experience, Skills, Projects and Contact, each opening a glass HUD card. A flight-sim style personal site built with Three.js." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%2338e1ff%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%226%22 fill=%22%23fff%22/%3E%3C/svg%3E" />
+    <meta name="description" content="An interactive 3D flight-through portfolio." />
+  </head>
+  <body>
+    <div id="app" aria-hidden="true"></div>
+
+    <!-- HUD (hidden on title screen) -->
+    <div id="hud" class="hidden">
+      <div class="hud-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+      <section id="identity" class="glass">
+        <div class="id-name" data-bind="name"></div>
+        <div class="id-title" data-bind="title"></div>
+        <div class="telemetry">
+          <div><span>SPD</span><b id="t-speed">0</b><em>m/s</em></div>
+          <div><span>ALT</span><b id="t-alt">0</b><em>m</em></div>
+          <div><span>HDG</span><b id="t-hdg">000</b><em>°</em></div>
+          <div class="t-mode"><span>MODE</span><b id="t-mode">HOVER</b></div>
+        </div>
+        <div class="thrust-bar"><i id="t-thrust"></i></div>
+      </section>
+
+      <nav id="warp" class="glass" aria-label="Quick warp">
+        <button id="warp-toggle" class="warp-toggle" aria-expanded="true" title="Toggle quick-warp">⟁ WARP</button>
+        <div class="warp-items">
+          <button data-section="about"><i style="--c:#ffd166"></i>About</button>
+          <button data-section="experience"><i style="--c:#38e1ff"></i>Experience</button>
+          <button data-section="skills"><i style="--c:#7dff9b"></i>Skills</button>
+          <button data-section="projects"><i style="--c:#ff4fd8"></i>Projects</button>
+          <button data-section="contact"><i style="--c:#ffb347"></i>Contact</button>
+        </div>
+      </nav>
+
+      <section id="radar-wrap" class="glass round" aria-label="Radar">
+        <canvas id="radar" width="170" height="170"></canvas>
+        <div class="radar-label" id="radar-label">RADAR · 300 m</div>
+      </section>
+
+      <aside id="card" class="glass card" aria-live="polite"></aside>
+
+      <section id="legend" class="glass">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> fly</div>
+        <div><kbd>Space</kbd>/<kbd>E</kbd> up · <kbd>Shift</kbd>/<kbd>Q</kbd> down</div>
+        <div><kbd>C</kbd> or double-tap <kbd>W</kbd> boost</div>
+        <div><kbd>Drag</kbd> look / steer</div>
+      </section>
+
+      <div id="toast" role="status"></div>
+    </div>
+
+    <!-- Title screen -->
+    <div id="title-screen">
+      <div class="title-inner">
+        <div class="title-kicker">SYSTEM ONLINE · FLIGHT PORTFOLIO</div>
+        <h1 data-bind="name"></h1>
+        <p class="title-role" data-bind="title"></p>
+        <p class="title-tagline" data-bind="tagline"></p>
+        <button id="start-btn" class="start-btn">Initialize Flight</button>
+        <p class="title-hint">WASD to fly · drag to look · or use the warp menu</p>
+      </div>
+    </div>
+
+    <!-- Read More modal -->
+    <div id="modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-box glass">
+        <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+        <div id="modal-body"></div>
+        <div class="modal-foot">SIMULATION PAUSED · press <kbd>Esc</kbd> to resume</div>
+      </div>
+    </div>
+
+    <noscript>This portfolio needs JavaScript and WebGL.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
